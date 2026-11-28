@@ -15,7 +15,8 @@ export interface PortfolioUpdate extends PortfolioUpdateMeta {
   content: string;
 }
 
-const UPDATES_DIR = path.join(process.cwd(), "content", "updates");
+const UPDATES_DIR = path.resolve(process.cwd(), "content", "updates");
+const VALID_SLUG = /^[a-zA-Z0-9][a-zA-Z0-9_-]{0,127}$/;
 
 export async function getUpdates(): Promise<PortfolioUpdateMeta[]> {
   "use cache";
@@ -56,15 +57,21 @@ export async function getUpdateBySlug(
   "use cache";
   cacheLife("hours");
 
-  const safeSlug = slug.replace(/[^a-zA-Z0-9-_]/g, "");
+  if (!VALID_SLUG.test(slug)) {
+    return null;
+  }
+
   for (const ext of [".mdx", ".md"]) {
-    const fullPath = path.join(UPDATES_DIR, `${safeSlug}${ext}`);
+    const resolved = path.resolve(UPDATES_DIR, `${slug}${ext}`);
+    if (!resolved.startsWith(`${UPDATES_DIR}${path.sep}`)) {
+      return null;
+    }
     try {
-      const raw = await fs.readFile(fullPath, "utf8");
+      const raw = await fs.readFile(resolved, "utf8");
       const { data, content } = matter(raw);
       return {
-        slug: safeSlug,
-        title: String(data.title || safeSlug),
+        slug,
+        title: String(data.title || slug),
         date: String(data.date || "2026-01-01"),
         summary: String(data.summary || ""),
         project: data.project ? String(data.project) : undefined,

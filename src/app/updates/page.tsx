@@ -21,7 +21,7 @@ export default async function UpdatesIndexPage() {
       <main className="mx-auto w-full max-w-3xl flex-1 px-5 py-10 sm:px-6 sm:py-14">
         <Link
           href="/"
-          className="inline-flex items-center gap-1.5 font-mono text-xs text-[var(--muted)] hover:text-[var(--ink)] transition-colors"
+          className="inline-flex items-center gap-1.5 text-xs text-[var(--muted)] hover:text-[var(--ink)] transition-colors"
         >
           <ArrowLeft className="h-3.5 w-3.5" strokeWidth={1.7} />
           <span>Back to hub</span>
@@ -56,8 +56,8 @@ export default async function UpdatesIndexPage() {
                 {update.summary}
               </p>
               {update.project && (
-                <p className="mt-3 font-mono text-xs text-[var(--accent)]">
-                  project: {update.project}
+                <p className="mt-3 text-xs text-[var(--accent)]">
+                  <span className="font-mono">/{update.project}</span>
                 </p>
               )}
             </Link>

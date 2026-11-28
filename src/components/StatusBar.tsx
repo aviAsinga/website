@@ -94,8 +94,7 @@ export function StatusBar({ initialStatus }: StatusBarProps) {
     }
   }
 
-  const stateColor =
-    status.state === "idle" ? "var(--muted)" : "var(--ok)";
+  const stateColor = status.state === "idle" ? "var(--muted)" : "var(--ok)";
 
   return (
     <header className="sticky top-0 z-30 border-b border-[var(--border)] bg-[var(--bg)]/90 backdrop-blur-md">
@@ -114,15 +113,18 @@ export function StatusBar({ initialStatus }: StatusBarProps) {
           <button
             type="button"
             id="status-refresh-btn"
+            disabled={isRefreshing}
             onClick={refreshStatus}
             title="Refresh live status"
-            className="group hidden min-w-0 items-center gap-2 rounded-[6px] px-2 py-1 text-left font-mono text-xs text-[var(--muted)] transition-colors hover:bg-[var(--surface)] hover:text-[var(--ink)] sm:flex"
+            className="group hidden min-w-0 items-center gap-2 rounded-[6px] px-2 py-1 text-left text-xs text-[var(--muted)] transition-colors hover:bg-[var(--surface)] hover:text-[var(--ink)] disabled:opacity-60 sm:flex"
           >
             <span
               className="status-dot h-2 w-2 shrink-0 rounded-full"
               style={{ backgroundColor: stateColor }}
             />
-            <span className="shrink-0 text-[var(--ink)]">{status.state}</span>
+            <span className="shrink-0 font-medium text-[var(--ink)]">
+              {status.state}
+            </span>
             <span className="truncate max-w-[260px] lg:max-w-[380px]">
               {status.activity}
             </span>
@@ -170,10 +172,11 @@ export function StatusBar({ initialStatus }: StatusBarProps) {
           </Link>
 
           <span
-            className="tnum hidden pl-2 font-mono text-xs text-[var(--muted)] md:inline-block"
+            className="hidden items-center gap-1 pl-2 text-xs text-[var(--muted)] md:inline-flex"
             title="Local time in Texas (CT)"
           >
-            TX {clock}
+            <span>TX</span>
+            <span className="tnum font-mono">{clock}</span>
           </span>
 
           <button

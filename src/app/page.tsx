@@ -35,12 +35,11 @@ export default async function HomePage() {
           <div className="hub-card flex flex-col justify-between p-6 sm:p-8 lg:col-span-7">
             <div>
               <h1 className="text-balance text-3xl font-semibold leading-[1.15] tracking-[-0.03em] text-[var(--ink)] sm:text-[2.25rem]">
-                Avi Singa builds hardware, web tools, and competition code.
+                Hardware, web tools, and competition code.
               </h1>
               <p className="mt-4 max-w-xl text-base leading-relaxed text-[var(--ink-secondary)]">
-                Student at AST &apos;28 in Texas. I work on science fair
-                engineering, custom keyboards, competitive programming, and
-                small web apps—logging progress here as projects ship.
+                Avi Singa (AST &apos;28, Texas) logging keyboards, code, and
+                science fair builds.
               </p>
             </div>
 
@@ -75,7 +74,7 @@ export default async function HomePage() {
                 <h2 className="text-sm font-semibold tracking-[-0.01em] text-[var(--ink)]">
                   Right now
                 </h2>
-                <span className="inline-flex items-center gap-2 font-mono text-xs text-[var(--ink)]">
+                <span className="inline-flex items-center gap-2 text-xs font-medium text-[var(--ink)]">
                   <span
                     className="status-dot h-2 w-2 rounded-full"
                     style={{
@@ -89,18 +88,14 @@ export default async function HomePage() {
 
               <dl className="mt-4 space-y-3.5 text-sm">
                 <div>
-                  <dt className="font-mono text-[11px] uppercase tracking-[0.06em] text-[var(--muted)]">
-                    Activity
-                  </dt>
+                  <dt className="text-xs text-[var(--muted)]">Activity</dt>
                   <dd className="mt-0.5 text-[var(--ink)]">
                     {status.activity}
                   </dd>
                 </div>
 
                 <div>
-                  <dt className="font-mono text-[11px] uppercase tracking-[0.06em] text-[var(--muted)]">
-                    Focus
-                  </dt>
+                  <dt className="text-xs text-[var(--muted)]">Focus</dt>
                   <dd className="mt-0.5 text-[var(--ink-secondary)]">
                     {status.focus}
                   </dd>
@@ -108,10 +103,9 @@ export default async function HomePage() {
               </dl>
             </div>
 
-            <div className="mt-6 flex items-center justify-between border-t border-[var(--border)] pt-3.5 font-mono text-xs text-[var(--muted)]">
+            <div className="mt-6 flex items-center justify-between border-t border-[var(--border)] pt-3.5 text-xs text-[var(--muted)]">
               <span>{status.location}</span>
-              <span className="tnum">
-                {status.source === "gist" ? "gist" : "local"} ·{" "}
+              <span className="tnum font-mono">
                 {formatUpdatedDate(status.updatedAt)}
               </span>
             </div>
@@ -143,7 +137,7 @@ export default async function HomePage() {
 
             <Link
               href="/updates"
-              className="inline-flex items-center gap-1 font-mono text-xs text-[var(--accent)] hover:underline underline-offset-4"
+              className="inline-flex items-center gap-1 text-sm font-medium text-[var(--accent)] hover:underline underline-offset-4"
             >
               <span>All {updates.length} entries</span>
               <ArrowRight className="h-3.5 w-3.5" strokeWidth={1.7} />
@@ -183,15 +177,15 @@ export default async function HomePage() {
       </main>
 
       <footer className="border-t border-[var(--border)]">
-        <div className="mx-auto flex max-w-5xl flex-wrap items-center justify-between gap-3 px-5 py-6 font-mono text-xs text-[var(--muted)] sm:px-6">
-          <span>Avi Singa · Texas</span>
+        <div className="mx-auto flex max-w-5xl flex-wrap items-center justify-between gap-3 px-5 py-6 text-xs text-[var(--muted)] sm:px-6">
+          <span>Avi Singa, Texas</span>
           <a
             href="https://github.com/aviAsinga/website"
             target="_blank"
             rel="noreferrer"
             className="hover:text-[var(--ink)] transition-colors"
           >
-            source on github
+            Source on GitHub
           </a>
         </div>
       </footer>

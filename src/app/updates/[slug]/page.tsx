@@ -48,7 +48,7 @@ export default async function UpdateDetailPage({ params }: UpdatePageProps) {
       <main className="mx-auto w-full max-w-3xl flex-1 px-5 py-10 sm:px-6 sm:py-14">
         <Link
           href="/updates"
-          className="inline-flex items-center gap-1.5 font-mono text-xs text-[var(--muted)] hover:text-[var(--ink)] transition-colors"
+          className="inline-flex items-center gap-1.5 text-xs text-[var(--muted)] hover:text-[var(--ink)] transition-colors"
         >
           <ArrowLeft className="h-3.5 w-3.5" strokeWidth={1.7} />
           <span>All updates</span>
@@ -56,13 +56,12 @@ export default async function UpdateDetailPage({ params }: UpdatePageProps) {
 
         <article className="mt-6">
           <header className="border-b border-[var(--border)] pb-6">
-            <div className="flex flex-wrap items-center gap-3 font-mono text-xs text-[var(--muted)]">
-              <time className="tnum">{update.date}</time>
+            <div className="flex flex-wrap items-center gap-3 text-xs text-[var(--muted)]">
+              <time className="tnum font-mono">{update.date}</time>
               {update.project && (
-                <>
-                  <span>·</span>
-                  <span className="text-[var(--accent)]">{update.project}</span>
-                </>
+                <span className="font-mono text-[var(--accent)]">
+                  /{update.project}
+                </span>
               )}
             </div>
 

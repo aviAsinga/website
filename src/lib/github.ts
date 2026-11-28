@@ -17,8 +17,10 @@ export interface GitHubProject {
   defaultBranch: string;
 }
 
+export type LiveState = "building" | "studying" | "shipping" | "idle";
+
 export interface LiveStatus {
-  state: "building" | "studying" | "shipping" | "idle";
+  state: LiveState;
   activity: string;
   focus: string;
   location: string;
@@ -44,6 +46,16 @@ interface RawGitHubRepo {
 }
 
 const GITHUB_USERNAME = process.env.GITHUB_USERNAME || "aviAsinga";
+const VALID_STATES = new Set<LiveState>([
+  "building",
+  "studying",
+  "shipping",
+  "idle",
+]);
+
+// Short in-process TTL cache to prevent unauthenticated /api/status hits from exhausting GITHUB_TOKEN quota
+const STATUS_TTL_MS = 15_000;
+let cachedFreshStatus: { value: LiveStatus; expiresAt: number } | null = null;
 
 const FALLBACK_PROJECTS: GitHubProject[] = [
   {
@@ -63,7 +75,8 @@ const FALLBACK_PROJECTS: GitHubProject[] = [
   {
     id: 2,
     name: "website",
-    description: "Personal live-hub for running projects, status, and portfolio updates.",
+    description:
+      "Personal live-hub for running projects, status, and portfolio updates.",
     url: "https://github.com/aviAsinga/website",
     homepage: null,
     language: "TypeScript",
@@ -76,8 +89,55 @@ const FALLBACK_PROJECTS: GitHubProject[] = [
   },
 ];
 
+function sanitizeHttpUrl(raw: string | null | undefined): string | null {
+  if (!raw || typeof raw !== "string") return null;
+  const trimmed = raw.trim();
+  if (!trimmed) return null;
+  try {
+    const parsed = new URL(trimmed);
+    if (parsed.protocol === "https:" || parsed.protocol === "http:") {
+      return parsed.toString();
+    }
+    return null;
+  } catch {
+    return null;
+  }
+}
+
+function clampString(value: unknown, fallback: string, maxLen = 140): string {
+  if (typeof value !== "string") return fallback;
+  const trimmed = value.trim();
+  if (!trimmed) return fallback;
+  return trimmed.length > maxLen ? `${trimmed.slice(0, maxLen - 1)}…` : trimmed;
+}
+
+function sanitizeStatus(
+  raw: Record<string, unknown>,
+  source: "gist" | "local",
+  fallbackUpdatedAt?: string
+): LiveStatus {
+  const candidateState =
+    typeof raw.state === "string" && VALID_STATES.has(raw.state as LiveState)
+      ? (raw.state as LiveState)
+      : "building";
+
+  return {
+    state: candidateState,
+    activity: clampString(raw.activity, "Working on new projects", 140),
+    focus: clampString(raw.focus, "Science Fair & Competitive Programming", 120),
+    location: clampString(raw.location, "Texas", 60),
+    updatedAt: clampString(
+      raw.updatedAt,
+      fallbackUpdatedAt ?? new Date().toISOString(),
+      40
+    ),
+    source,
+  };
+}
+
 function inferCategory(repo: RawGitHubRepo): "Hardware" | "Web" | "Code" {
-  const haystack = `${repo.name} ${repo.description ?? ""} ${(repo.topics ?? []).join(" ")}`.toLowerCase();
+  const haystack =
+    `${repo.name} ${repo.description ?? ""} ${(repo.topics ?? []).join(" ")}`.toLowerCase();
   if (
     haystack.includes("keyboard") ||
     haystack.includes("pcb") ||
@@ -135,20 +195,33 @@ export async function getRunningProjects(): Promise<{
     const rawRepos = (await res.json()) as RawGitHubRepo[];
     const filtered = rawRepos
       .filter((repo) => !repo.fork && !repo.archived)
-      .map((repo): GitHubProject => ({
-        id: repo.id,
-        name: repo.name,
-        description: repo.description || "Active repository on GitHub.",
-        url: repo.html_url,
-        homepage: repo.homepage || null,
-        language: repo.language,
-        category: inferCategory(repo),
-        stars: repo.stargazers_count,
-        forks: repo.forks_count,
-        pushedAt: repo.pushed_at || repo.updated_at,
-        topics: repo.topics ?? [],
-        defaultBranch: repo.default_branch,
-      }));
+      .map((repo): GitHubProject | null => {
+        const safeUrl = sanitizeHttpUrl(repo.html_url);
+        if (!safeUrl) return null;
+        return {
+          id: repo.id,
+          name: clampString(repo.name, "repo", 80),
+          description: clampString(
+            repo.description,
+            "Active repository on GitHub.",
+            200
+          ),
+          url: safeUrl,
+          homepage: sanitizeHttpUrl(repo.homepage),
+          language: repo.language ? clampString(repo.language, "", 40) : null,
+          category: inferCategory(repo),
+          stars: Number.isFinite(repo.stargazers_count)
+            ? repo.stargazers_count
+            : 0,
+          forks: Number.isFinite(repo.forks_count) ? repo.forks_count : 0,
+          pushedAt: repo.pushed_at || repo.updated_at,
+          topics: Array.isArray(repo.topics)
+            ? repo.topics.slice(0, 8).map((t) => clampString(t, "", 32))
+            : [],
+          defaultBranch: clampString(repo.default_branch, "main", 60),
+        };
+      })
+      .filter((item): item is GitHubProject => item !== null);
 
     if (filtered.length === 0) {
       return { projects: FALLBACK_PROJECTS, source: "fallback" };
@@ -163,20 +236,20 @@ export async function getRunningProjects(): Promise<{
 async function readLocalStatus(): Promise<LiveStatus> {
   const filePath = path.join(process.cwd(), "content", "status.json");
   const raw = await fs.readFile(filePath, "utf8");
-  const parsed = JSON.parse(raw) as Partial<LiveStatus>;
-  return {
-    state: parsed.state ?? "building",
-    activity: parsed.activity ?? "Working on new projects",
-    focus: parsed.focus ?? "Science Fair & Competitive Programming",
-    location: parsed.location ?? "Texas",
-    updatedAt: parsed.updatedAt ?? new Date().toISOString(),
-    source: "local",
-  };
+  const parsed = JSON.parse(raw) as Record<string, unknown>;
+  return sanitizeStatus(parsed, "local");
 }
 
 export async function fetchFreshStatus(): Promise<LiveStatus> {
+  const now = Date.now();
+  if (cachedFreshStatus && cachedFreshStatus.expiresAt > now) {
+    return cachedFreshStatus.value;
+  }
+
+  let result: LiveStatus | null = null;
   const gistId = process.env.STATUS_GIST_ID;
-  if (gistId) {
+
+  if (gistId && /^[a-fA-F0-9]{10,64}$/.test(gistId)) {
     try {
       const res = await fetch(
         `https://api.github.com/gists/${encodeURIComponent(gistId)}`,
@@ -194,15 +267,11 @@ export async function fetchFreshStatus(): Promise<LiveStatus> {
         const statusFile =
           gist.files?.["status.json"] ?? Object.values(gist.files ?? {})[0];
         if (statusFile?.content) {
-          const parsed = JSON.parse(statusFile.content) as Partial<LiveStatus>;
-          return {
-            state: parsed.state ?? "building",
-            activity: parsed.activity ?? "Working on new projects",
-            focus: parsed.focus ?? "Science Fair & Competitive Programming",
-            location: parsed.location ?? "Texas",
-            updatedAt: parsed.updatedAt ?? gist.updated_at ?? new Date().toISOString(),
-            source: "gist",
-          };
+          const parsed = JSON.parse(statusFile.content) as Record<
+            string,
+            unknown
+          >;
+          result = sanitizeStatus(parsed, "gist", gist.updated_at);
         }
       }
     } catch {
@@ -210,7 +279,15 @@ export async function fetchFreshStatus(): Promise<LiveStatus> {
     }
   }
 
-  return readLocalStatus();
+  if (!result) {
+    result = await readLocalStatus();
+  }
+
+  cachedFreshStatus = {
+    value: result,
+    expiresAt: now + STATUS_TTL_MS,
+  };
+  return result;
 }
 
 export async function getLiveStatus(): Promise<LiveStatus> {

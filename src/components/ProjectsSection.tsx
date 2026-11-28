@@ -28,13 +28,13 @@ function formatShortDate(iso: string): string {
 }
 
 const LANGUAGE_DOT: Record<string, string> = {
-  TypeScript: "#3178c6",
-  JavaScript: "#d6b830",
-  Python: "#3b76a8",
-  "C++": "#c84b31",
-  C: "#5c6bc0",
-  Rust: "#b75d34",
-  Hardware: "#c84b31",
+  TypeScript: "var(--dot-ts)",
+  JavaScript: "var(--dot-js)",
+  Python: "var(--dot-py)",
+  "C++": "var(--dot-cpp)",
+  C: "var(--dot-c)",
+  Rust: "var(--dot-rust)",
+  Hardware: "var(--accent)",
 };
 
 export function ProjectsSection({ projects, source }: ProjectsSectionProps) {
@@ -152,7 +152,7 @@ export function ProjectsSection({ projects, source }: ProjectsSectionProps) {
                       setExpandedId(isExpanded ? null : project.id)
                     }
                     aria-expanded={isExpanded}
-                    className="inline-flex shrink-0 items-center gap-1 rounded-[8px] border border-[var(--border)] bg-[var(--surface)] px-2.5 py-1 font-mono text-xs text-[var(--muted)] transition-colors hover:border-[var(--border-strong)] hover:text-[var(--ink)]"
+                    className="inline-flex shrink-0 items-center gap-1 rounded-[8px] border border-[var(--border)] bg-[var(--surface)] px-2.5 py-1 text-xs text-[var(--muted)] transition-colors hover:border-[var(--border-strong)] hover:text-[var(--ink)]"
                   >
                     <span>{isExpanded ? "Hide" : "Inspect"}</span>
                     <ChevronDown
@@ -170,7 +170,7 @@ export function ProjectsSection({ projects, source }: ProjectsSectionProps) {
               </div>
 
               <div className="mt-5">
-                <div className="flex flex-wrap items-center justify-between gap-3 border-t border-[var(--border)] pt-3.5 font-mono text-xs text-[var(--muted)]">
+                <div className="flex flex-wrap items-center justify-between gap-3 border-t border-[var(--border)] pt-3.5 text-xs text-[var(--muted)]">
                   <div className="flex items-center gap-3.5">
                     <span className="inline-flex items-center gap-1.5 text-[var(--ink-secondary)]">
                       <span
@@ -179,21 +179,24 @@ export function ProjectsSection({ projects, source }: ProjectsSectionProps) {
                       />
                       {langLabel}
                     </span>
-                    <span className="tnum inline-flex items-center gap-1">
+                    <span className="tnum inline-flex items-center gap-1 font-mono">
                       <Star className="h-3.5 w-3.5" strokeWidth={1.6} />
                       {project.stars}
                     </span>
                   </div>
 
-                  <span className="tnum">
-                    pushed {formatShortDate(project.pushedAt)}
+                  <span className="inline-flex items-center gap-1">
+                    <span>Updated</span>
+                    <span className="tnum font-mono">
+                      {formatShortDate(project.pushedAt)}
+                    </span>
                   </span>
                 </div>
 
                 {isExpanded && (
                   <div className="mt-3.5 rounded-[8px] border border-[var(--border)] bg-[var(--surface)] p-3 text-xs">
-                    <div className="flex flex-wrap items-center justify-between gap-2 font-mono text-[var(--muted)]">
-                      <span className="inline-flex items-center gap-1.5">
+                    <div className="flex flex-wrap items-center justify-between gap-2 text-[var(--muted)]">
+                      <span className="inline-flex items-center gap-1.5 font-mono">
                         <GitBranch className="h-3.5 w-3.5" strokeWidth={1.6} />
                         {project.defaultBranch}
                       </span>

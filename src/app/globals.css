@@ -1,3 +1,5 @@
+/* Hallmark · v2.0.0 · genre: editorial · theme: warm-paper (custom) · shape: live-hub · signature: interactive-github-projects */
+/* critique: lifted shadow literals into tokens, added instant focus-visible/active/disabled states, removed tracked-caps mono labels, tightened hero copy */
 @import "tailwindcss";
 
 :root {
@@ -12,6 +14,14 @@
   --accent: #c84b31;
   --accent-soft: #f5e2dd;
   --ok: #2d7a4f;
+  --shadow-card: 0 1px 2px rgba(24, 24, 27, 0.03);
+  --shadow-card-hover: 0 4px 14px rgba(24, 24, 27, 0.05);
+  --dot-ts: #3178c6;
+  --dot-js: #c2a01a;
+  --dot-py: #3b76a8;
+  --dot-cpp: #c84b31;
+  --dot-c: #5c6bc0;
+  --dot-rust: #b75d34;
   --radius-outer: 14px;
   --radius-inner: 8px;
 }
@@ -28,6 +38,8 @@
   --accent: #e06346;
   --accent-soft: #311d18;
   --ok: #46a86f;
+  --shadow-card: 0 1px 2px rgba(0, 0, 0, 0.25);
+  --shadow-card-hover: 0 4px 16px rgba(0, 0, 0, 0.35);
 }
 
 @theme inline {
@@ -44,6 +56,7 @@
 html {
   background-color: var(--bg);
   color: var(--ink);
+  overflow-x: clip;
   scroll-behavior: smooth;
 }
 
@@ -52,9 +65,35 @@ body {
   color: var(--ink);
   font-family: var(--font-sans);
   line-height: 1.55;
+  overflow-x: clip;
   -webkit-font-smoothing: antialiased;
   text-rendering: optimizeLegibility;
   transition: background-color 180ms ease, color 180ms ease;
+}
+
+h1,
+h2 {
+  text-wrap: balance;
+  overflow-wrap: break-word;
+  min-width: 0;
+}
+
+/* Instant keyboard focus ring and tactile active/disabled states */
+a:focus-visible,
+button:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+  transition: none;
+}
+
+button:active:not(:disabled),
+a:active {
+  transform: translateY(0.5px);
+}
+
+button:disabled {
+  opacity: 0.6;
+  cursor: wait;
 }
 
 /* Tabular numbers for telemetry, dates, clocks, and counters */
@@ -65,23 +104,16 @@ body {
 /* Tactile warm-paper card surface */
 .hub-card {
   background-color: var(--surface-raised);
+  color: var(--ink);
   border: 1px solid var(--border);
   border-radius: var(--radius-outer);
-  box-shadow: 0 1px 2px rgba(24, 24, 27, 0.03);
+  box-shadow: var(--shadow-card);
   transition: border-color 160ms ease, transform 160ms ease, box-shadow 160ms ease;
-}
-
-[data-theme="dark"] .hub-card {
-  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.25);
 }
 
 .hub-card-interactive:hover {
   border-color: var(--border-strong);
-  box-shadow: 0 4px 14px rgba(24, 24, 27, 0.05);
-}
-
-[data-theme="dark"] .hub-card-interactive:hover {
-  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.35);
+  box-shadow: var(--shadow-card-hover);
 }
 
 /* Subtle dot pulse for live status indicator */
@@ -104,6 +136,10 @@ body {
   .status-dot {
     animation: none;
   }
+  body,
+  .hub-card {
+    transition: none;
+  }
 }
 
 /* Editorial prose for MDX portfolio updates */
@@ -118,6 +154,7 @@ body {
   font-size: 1.25rem;
   font-weight: 600;
   letter-spacing: -0.02em;
+  text-wrap: balance;
   margin-top: 2rem;
   margin-bottom: 0.75rem;
 }
@@ -126,6 +163,7 @@ body {
   color: var(--ink);
   font-size: 1.08rem;
   font-weight: 600;
+  text-wrap: balance;
   margin-top: 1.5rem;
   margin-bottom: 0.5rem;
 }
