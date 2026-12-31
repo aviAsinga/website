@@ -7,13 +7,14 @@
     <meta name="description" content="Personal website and blog of Avi Singa — student at AST '28 in Texas building hardware, software, and competitive programming projects.">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:ital,wght@0,400;0,500;0,600;0,700;1,600&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Roboto+Mono:wght@400;500&family=Zen+Kaku+Gothic+New:wght@400;500;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="./style.css">
     <script>
         (function () {
             var stored = localStorage.getItem('theme');
             var prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
             document.documentElement.setAttribute('data-theme', stored || (prefersDark ? 'dark' : 'light'));
+            document.documentElement.setAttribute('data-sfx', localStorage.getItem('sfx') === 'on' ? 'on' : 'off');
         })();
     </script>
 </head>
@@ -29,22 +30,36 @@
             <a href="#connect" class="nav-link">Connect</a>
             <a href="#blog" class="nav-link">Blog</a>
         </div>
-        <button class="theme-toggle" id="theme-toggle" aria-label="Toggle dark mode">
-            <svg class="sun-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                <circle cx="12" cy="12" r="5"/>
-                <line x1="12" y1="1" x2="12" y2="3"/>
-                <line x1="12" y1="21" x2="12" y2="23"/>
-                <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/>
-                <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/>
-                <line x1="1" y1="12" x2="3" y2="12"/>
-                <line x1="21" y1="12" x2="23" y2="12"/>
-                <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/>
-                <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/>
-            </svg>
-            <svg class="moon-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
-            </svg>
-        </button>
+        <div class="nav-controls">
+            <button class="icon-btn sfx-toggle" id="sfx-toggle" aria-label="Toggle UI sound effects" aria-pressed="false" title="Toggle UI sounds">
+                <svg class="sfx-on-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/>
+                    <path d="M15.54 8.46a5 5 0 0 1 0 7.07"/>
+                    <path d="M19.07 4.93a10 10 0 0 1 0 14.14"/>
+                </svg>
+                <svg class="sfx-off-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/>
+                    <line x1="23" y1="9" x2="17" y2="15"/>
+                    <line x1="17" y1="9" x2="23" y2="15"/>
+                </svg>
+            </button>
+            <button class="icon-btn theme-toggle" id="theme-toggle" aria-label="Toggle dark mode" title="Toggle dark mode">
+                <svg class="sun-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <circle cx="12" cy="12" r="5"/>
+                    <line x1="12" y1="1" x2="12" y2="3"/>
+                    <line x1="12" y1="21" x2="12" y2="23"/>
+                    <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/>
+                    <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/>
+                    <line x1="1" y1="12" x2="3" y2="12"/>
+                    <line x1="21" y1="12" x2="23" y2="12"/>
+                    <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/>
+                    <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/>
+                </svg>
+                <svg class="moon-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
+                </svg>
+            </button>
+        </div>
     </nav>
 </header>
 
@@ -52,16 +67,21 @@
     <section class="hero">
         <div class="hero-content">
             <div class="hero-text">
-                <h1>Avi Singa</h1>
-                <p class="hero-subtitle">Student &middot; AST '28 &middot; Texas</p>
+                <h1>Hi, I'm Avi!</h1>
+                <p class="hero-subtitle">AST '28 &middot; Texas</p>
 
                 <p class="hero-description">
-                    Hi, I'm Avi! I'm a high school student in Texas interested in engineering, computer science, hardware design, and competitive programming.
+                    I'm a high school student in Texas who likes building things from scratch—custom keyboards, science fair prototypes, web tools, and competitive programming solutions.
                 </p>
 
                 <p class="hero-description">
-                    I use this site to keep track of my running projects on GitHub, document science fair and hardware builds, and share occasional updates and write-ups on my blog.
+                    This is my little corner of the internet for keeping track of running GitHub projects and writing up notes whenever something cool ships.
                 </p>
+
+                <div class="currently-pill">
+                    <span class="currently-dot" aria-hidden="true"></span>
+                    <span>currently: tinkering with keyboards, science fair &amp; cp</span>
+                </div>
             </div>
             <div class="hero-image">
                 <img class="pfp" src="https://avatars.githubusercontent.com/aviAsinga" alt="Avi Singa">
@@ -193,8 +213,14 @@
             Posts with <strong style="font-style: italic;">italicized</strong> titles are formalized write-ups; other posts are more casual updates.
         </p>
         <div class="blog-list">
-            <a class="blog-item" href="./blog/26-12-30_welcome/">12/30/2026 - Launching My New Site on GitHub Pages</a>
-            <a class="blog-item substantial-blog" href="./blog/26-06-24_custom-keyboard/">06/24/2026 - Designing a Custom Mechanical Keyboard for Hack Club</a>
+            <a class="blog-item" href="./blog/26-12-30_welcome/">
+                <span class="blog-date">12/30/2026</span>
+                <span class="blog-title">Launching My New Site on GitHub Pages</span>
+            </a>
+            <a class="blog-item substantial-blog" href="./blog/26-06-24_custom-keyboard/">
+                <span class="blog-date">06/24/2026</span>
+                <span class="blog-title">Designing a Custom Mechanical Keyboard for Hack Club</span>
+            </a>
         </div>
     </section>
 </main>
