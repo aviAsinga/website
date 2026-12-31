@@ -1,0 +1,107 @@
+{
+  "name": "Avi Singa",
+  "greeting": "Hi, I'm Avi!",
+  "subtitle": "Class of 2028 · Texas",
+  "bio": [
+    "I'm a high school student in Texas who likes building new things, including web tools, AI projects, and other random things.",
+    "This is my website for keeping track of GitHub projects and writing notes whenever something interesting happens."
+  ],
+  "currently": "currently: grinding science fair & cp",
+  "pfp": "https://avatars.githubusercontent.com/aviAsinga",
+  "projects": [
+    {
+      "group": "Hardware & Engineering",
+      "items": [
+        {
+          "title": "Custom Mechanical Keyboard",
+          "url": "https://github.com/aviAsinga/custom-keyboard",
+          "company": "Hack Club",
+          "date": "2026",
+          "description": "Designed a custom mechanical keyboard from schematic to enclosure.",
+          "bullets": [
+            "Switch matrix routing, PCB design, firmware keymaps, and custom case"
+          ]
+        }
+      ]
+    },
+    {
+      "group": "Software & Competitive Programming",
+      "items": [
+        {
+          "title": "Personal Website & Blog",
+          "url": "https://github.com/aviAsinga/website",
+          "company": "GitHub Pages",
+          "date": "2026 - Present",
+          "description": "Minimal static personal site and blog hosted directly on GitHub Pages.",
+          "bullets": [
+            "HTML, CSS, Vanilla JavaScript, zero build step"
+          ]
+        },
+        {
+          "title": "Science Fair & Competitive Programming",
+          "url": "",
+          "company": "Ongoing",
+          "date": "2025 - Present",
+          "description": "Research engineering projects and algorithmic problem solving.",
+          "bullets": [
+            "Algorithms, data structures, experimental engineering builds"
+          ]
+        }
+      ]
+    }
+  ],
+  "skills": [
+    {
+      "category": "Programming",
+      "items": [
+        "C++ / Competitive Programming",
+        "Python",
+        "HTML, CSS, JavaScript"
+      ]
+    },
+    {
+      "category": "Hardware & Engineering",
+      "items": [
+        "PCB Design & Schematics",
+        "Custom Keyboards & Firmware",
+        "Science Fair Prototyping"
+      ]
+    },
+    {
+      "category": "Tools",
+      "items": [
+        "Git & GitHub",
+        "Linux / Command Line",
+        "Web & Static Hosting"
+      ]
+    }
+  ],
+  "education": [
+    {
+      "school": "Academy of Science and Technology (AST)",
+      "detail": "Class of 2028 · Texas",
+      "description": "Focused on STEM research, science fair engineering, computer science, and competitive programming."
+    }
+  ],
+  "connect": [
+    {
+      "label": "GitHub (@aviAsinga)",
+      "url": "https://github.com/aviAsinga",
+      "icon": "github"
+    }
+  ],
+  "blog": [
+    {
+      "date": "12/30/2026",
+      "title": "Launching My New Site on GitHub Pages",
+      "href": "./blog/26-12-30_welcome/",
+      "substantial": false
+    },
+    {
+      "date": "06/24/2026",
+      "title": "Designing a Custom Mechanical Keyboard for Hack Club",
+      "href": "./blog/26-06-24_custom-keyboard/",
+      "substantial": true
+    }
+  ]
+}
