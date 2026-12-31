@@ -29,6 +29,7 @@
             <a href="#education" class="nav-link">Education</a>
             <a href="#connect" class="nav-link">Connect</a>
             <a href="#blog" class="nav-link">Blog</a>
+            <a href="./gallery/" class="nav-link">Gallery</a>
         </div>
         <div class="nav-controls">
             <button class="icon-btn sfx-toggle" id="sfx-toggle" aria-label="Toggle UI sound effects" aria-pressed="false" title="Toggle UI sounds">
@@ -67,31 +68,33 @@
     <section class="hero">
         <div class="hero-content">
             <div class="hero-text">
-                <h1>Hi, I'm Avi!</h1>
-                <p class="hero-subtitle">Class of 2028 &middot; Texas</p>
+                <h1 id="hero-greeting">Hi, I'm Avi!</h1>
+                <p class="hero-subtitle" id="hero-subtitle">Class of 2028 &middot; Texas</p>
 
-                <p class="hero-description">
-                    I'm a high school student in Texas who likes building new things, including web tools, AI projects, and other random things.
-                </p>
+                <div id="hero-bio">
+                    <p class="hero-description">
+                        I'm a high school student in Texas who likes building new things, including web tools, AI projects, and other random things.
+                    </p>
 
-                <p class="hero-description">
-                    This is my website for keeping track of GitHub projects and writing notes whenever something interesting happens.
-                </p>
+                    <p class="hero-description">
+                        This is my website for keeping track of GitHub projects and writing notes whenever something interesting happens.
+                    </p>
+                </div>
 
                 <div class="currently-pill">
                     <span class="currently-dot" aria-hidden="true"></span>
-                    <span>currently: grinding science fair &amp; cp</span>
+                    <span id="hero-currently">currently: grinding science fair &amp; cp</span>
                 </div>
             </div>
             <div class="hero-image">
-                <img class="pfp" src="https://avatars.githubusercontent.com/aviAsinga" alt="Avi Singa">
+                <img class="pfp" id="hero-pfp" src="https://avatars.githubusercontent.com/aviAsinga" alt="Avi Singa">
             </div>
         </div>
     </section>
 
     <section id="projects" class="section">
         <h2 class="section-title">Projects</h2>
-        <div class="timeline">
+        <div class="timeline" id="projects-list">
             <h4 class="timeline-subsection">Hardware &amp; Engineering</h4>
 
             <div class="timeline-item first-in-group last-in-group">
@@ -136,7 +139,7 @@
 
     <section id="skills" class="section">
         <h2 class="section-title">Skills</h2>
-        <div class="skills-grid">
+        <div class="skills-grid" id="skills-list">
             <div class="skill-category">
                 <h3>Programming</h3>
                 <ul class="skill-list">
@@ -168,41 +171,26 @@
 
     <section id="education" class="section">
         <h2 class="section-title">Education</h2>
-        <div class="education-item">
-            <h3>Academy of Science and Technology (AST)</h3>
-            <p class="education-detail">Class of 2028 &middot; Texas</p>
-            <p class="education-description">
-                Focused on STEM research, science fair engineering, computer science, and competitive programming.
-            </p>
+        <div id="education-list">
+            <div class="education-item">
+                <h3>Academy of Science and Technology (AST)</h3>
+                <p class="education-detail">Class of 2028 &middot; Texas</p>
+                <p class="education-description">
+                    Focused on STEM research, science fair engineering, computer science, and competitive programming.
+                </p>
+            </div>
         </div>
     </section>
 
     <section id="connect" class="section">
         <h2 class="section-title">Connect</h2>
-        <ul class="contact-full-list">
+        <ul class="contact-full-list" id="connect-list">
             <li>
                 <svg class="contact-icon" viewBox="0 0 24 24" fill="currentColor">
                     <path d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z"/>
                 </svg>
                 <a href="https://github.com/aviAsinga" target="_blank" rel="noreferrer">GitHub (@aviAsinga)</a>
             </li>
-            <!-- Uncomment and fill in any additional links you want to display:
-            <li>
-                <svg class="contact-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                    <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/>
-                    <polyline points="22,6 12,13 2,6"/>
-                </svg>
-                <a href="mailto:you@example.com">you@example.com</a>
-            </li>
-            <li>
-                <svg class="contact-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                    <path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/>
-                    <rect x="2" y="9" width="4" height="12"/>
-                    <circle cx="4" cy="4" r="2"/>
-                </svg>
-                <a href="https://www.linkedin.com/in/your-handle/" target="_blank" rel="noreferrer">LinkedIn</a>
-            </li>
-            -->
         </ul>
     </section>
 
@@ -212,7 +200,7 @@
             <span class="green">Written by humans, for humans.</span><br><br>
             Posts with <strong style="font-style: italic;">italicized</strong> titles are formalized write-ups; other posts are more casual updates.
         </p>
-        <div class="blog-list">
+        <div class="blog-list" id="blog-list">
             <a class="blog-item" href="./blog/26-12-30_welcome/">
                 <span class="blog-date">12/30/2026</span>
                 <span class="blog-title">Launching My New Site on GitHub Pages</span>
